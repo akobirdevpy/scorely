@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Scorely conventions
+- Sample data and pure helpers live in src/data/mock.ts; pages read from it so a backend can replace it later without UI changes.
+- Shared UI for the product lives in src/components/scorely (AppShell for signed-in pages, MarketingHeader for public pages, Btn helpers for consistent buttons).
+- Practice routes use flat files (practice.index.tsx, practice.reading.tsx, practice.writing.tsx) so there is no practice layout to maintain.
+- Sign-in is a demo form only; no auth or backend until requested.

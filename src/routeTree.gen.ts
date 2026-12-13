@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as SigninRouteImport } from './routes/signin'
+import { Route as PracticeIndexRouteImport } from './routes/practice.index'
+import { Route as PracticeReadingRouteImport } from './routes/practice.reading'
+import { Route as PracticeWritingRouteImport } from './routes/practice.writing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SigninRoute = SigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeIndexRoute = PracticeIndexRouteImport.update({
+  id: '/practice/',
+  path: '/practice/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeReadingRoute = PracticeReadingRouteImport.update({
+  id: '/practice/reading',
+  path: '/practice/reading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeWritingRoute = PracticeWritingRouteImport.update({
+  id: '/practice/writing',
+  path: '/practice/writing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/signin': typeof SigninRoute
+  '/practice/reading': typeof PracticeReadingRoute
+  '/practice/writing': typeof PracticeWritingRoute
+  '/practice/': typeof PracticeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/signin': typeof SigninRoute
+  '/practice/reading': typeof PracticeReadingRoute
+  '/practice/writing': typeof PracticeWritingRoute
+  '/practice': typeof PracticeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/signin': typeof SigninRoute
+  '/practice/reading': typeof PracticeReadingRoute
+  '/practice/writing': typeof PracticeWritingRoute
+  '/practice/': typeof PracticeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/signin'
+    | '/practice/reading'
+    | '/practice/writing'
+    | '/practice/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/signin'
+    | '/practice/reading'
+    | '/practice/writing'
+    | '/practice'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/signin'
+    | '/practice/reading'
+    | '/practice/writing'
+    | '/practice/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  SigninRoute: typeof SigninRoute
+  PracticeReadingRoute: typeof PracticeReadingRoute
+  PracticeWritingRoute: typeof PracticeWritingRoute
+  PracticeIndexRoute: typeof PracticeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin': {
+      id: '/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/': {
+      id: '/practice/'
+      path: '/practice'
+      fullPath: '/practice/'
+      preLoaderRoute: typeof PracticeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/reading': {
+      id: '/practice/reading'
+      path: '/practice/reading'
+      fullPath: '/practice/reading'
+      preLoaderRoute: typeof PracticeReadingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice/writing': {
+      id: '/practice/writing'
+      path: '/practice/writing'
+      fullPath: '/practice/writing'
+      preLoaderRoute: typeof PracticeWritingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  SigninRoute: SigninRoute,
+  PracticeReadingRoute: PracticeReadingRoute,
+  PracticeWritingRoute: PracticeWritingRoute,
+  PracticeIndexRoute: PracticeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
